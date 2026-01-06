@@ -1,5 +1,10 @@
 
 from storage.expense_storage import load_expenses,save_expenses
+from storage.expense_repo import list_categories
+
+
+def get_categories():
+    return list_categories()
 
 def add_expense(amount,category,note,date):
     expense = load_expenses()

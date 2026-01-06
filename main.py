@@ -1,10 +1,26 @@
 
-from service.expense_service import add_expense,list_expenses,delete_expeses
+from service.expense_service import add_expense,list_expenses,delete_expeses,get_categories
+from storage.db import init_db
+from storage.expense_repo import list_categories,add_category,add_expense,list_expense_with_categroy
+
+init_db()
+# add_category("loan  ")
+# print(list_categories())
+
+# cat_id = add_category('random')
+# if cat_id is None:
+#     cats = list_categories()
+#     cat_id = next(c['id'] for c in cats if c['name'] == "random")
+# exp_id = add_expense(120,cat_id)
+# print(exp_id)
+# print(get_categories())
+
+result = list_expense_with_categroy()
+print(result)
 
 # ANSI color codes (work in most terminals)
 RESET = "\033[0m"
 BOLD = "\033[1m"
-
 CYAN = "\033[36m"
 GREEN = "\033[32m"
 YELLOW = "\033[33m"
