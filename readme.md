@@ -1,103 +1,92 @@
-# Expense Tracker (Python CLI)
+# Expense Tracker (CLI) — Python + SQLite
 
-A simple **Command Line Expense Tracker** built with Python.  
-This project helps track daily expenses by category, date, and amount while following **clean architecture principles**.
+A backend-focused CLI app to manage expenses and categories using clean architecture (main/service/storage) with SQLite.
 
----
-
-## 📌 Features
-
-- Add a new expense
-- View all expenses
-- Filter expenses by category
-- Calculate total expenses
-- Data persistence using file storage (CSV / JSON)
-- Input validation and error handling
-- Clean separation of concerns
-
----
-
-## 🏗 Project Structure
-
-expense_tracker/
-│
-├── main.py # User input & output only
-│
-├── services/
-│ └── expense_service.py # Business logic
-│
-├── storage/
-│ └── expense_storage.py # Load / Save data
-│
-├── utils/
-│ └── validators.py # Input validation
-│
-├── data/
-│ └── expenses.csv # Stored expenses (auto-created)
-│
-├── .giti
-└── README.md
+This project focuses on backend fundamentals such as data modeling, service-layer validation, and database-driven reporting rather than UI.
 
 
----
+## Features
+- Add, list, update (partial update), and delete expenses
+- Category management with foreign key relationships
+- Delete category safety (prevents deleting categories with expenses)
+- Reports:
+  - Category summary (total spent + count per category)
+  - Date-range summary (total + count between two dates)
 
-## 🧠 Architecture Rules (Important)
+## Tech Stack
+- Python
+- SQLite
+- DB Browser for SQLite (used for query testing during development)
 
-- `main.py`  
-  → Handles **input / print only**
+## Project Structure
+Expense_tracker/
+- main.py                  # CLI entry point (input/output only)
+- service/
+  - expense_service_sql.py     # validation + orchestration (business rules)
+- storage/
+  - sqlite_db.py                  # DB connection + init_db()
+  - sqlite_repo.py         # SQL queries (CRUD + reports)
+- data/
+  - expenses.db            # SQLite database file
+- utils/
+  - validators.py          # validate_date(), helpers (if you have)
 
-- `service`  
-  → Business logic only  
-  → Returns `(bool, message, data)`
+## Database Schema
 
-- `storage`  
-  → File read/write only  
-  → No logic
+### categories
+- id (PK)
+- name (unique)
 
-- `utils`  
-  → Validation and helpers
+### expenses
+- id (PK)
+- amount (REAL, required)
+- category_id (FK -> categories.id, ON DELETE RESTRICT)
+- note (TEXT)
+- date (TEXT, YYYY-MM-DD)
 
-- **No direct file access in `main.py`**
 
----
+## How to Run
+1. Create and activate a virtual environment (optional but recommended)
+2. Install requirements (if you have any)
+3. Run:
+   python main.py
 
-## 📝 Expense Data Format
+No external dependencies are required (standard library only).
 
-Each expense is stored as a dictionary:
 
-```python
-{
-    "id": 1,
-    "amount": 250,
-    "category": "Food",
-    "date": "2025-01-01",
-    "note": "Lunch"
-}
+## Example Usage
 
-🚀 How to Run
-python main.py
-Make sure Python 3.8+ is installed.
+### Category Summary Report
+Category Summary
+----------------------------------------
+Category         Total       Count
+----------------------------------------
+Food             1250.00     6
+Transport        0.00        0
+----------------------------------------
 
-📚 Concepts Practiced
+### Date Range Summary
+Expense Summary
+----------------------------------------
+From:  2026-01-01
+To:    2026-01-31
+Total: 12500.00
+Count: 18
+----------------------------------------
 
-Python fundamentals
-Functions and modular code
-File handling (CSV / JSON)
-Input validation
-Clean architecture
-CLI-based application design
+## What I Learned
+- Clean architecture for CLI apps (main/service/storage separation)
+- SQLite schema design with PK/FK relationships
+- Partial UPDATE implementation using dynamic SQL (SET clause building)
+- Writing aggregation reports using JOIN, GROUP BY, SUM, COUNT, COALESCE
+- Defensive deletion flow with foreign key RESTRICT
 
-🎯 Learning Goal
+## Future Improvements
+- Export reports to CSV
+- Add pagination for long expense lists
+- Migrate to FastAPI REST API version
 
-This project is part of my backend learning roadmap to build strong Python + SQL + Django skills for real-world applications.
 
-📌 Future Improvements
-
-Edit / from
-Monthly summary
-Category analytics
-Database (SQLite) integration
-Web version (Django)
-
-🧑‍💻 Author
-Saad Saboor
+## Related Project 
+CSV-based version (earlier learning phase):  
+https://github.com/DevSaadSaboor/Expense_tracker

@@ -1,21 +1,15 @@
 import sqlite3
 from pathlib import Path
 
-# Path to your SQLite database file
-# DB_PATH = Path('data/expneses.db')
-DB_PATH = Path("data") / "expenses.db"
+BASE_DIR = Path(__file__).resolve().parent        # .../storage
+PROJECT_DIR = BASE_DIR.parent                     # .../Expense_tracker
+DB_PATH = PROJECT_DIR / "data" / "expenses.db"    # always same file
 
 def get_connection() -> sqlite3.Connection:
-    
-    """
-    Opens a connection to the SQLite database.
-    Also enables foreign key rules (important in SQLite).
-    """
     connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON;")
-    # print("DB PATH:", DB_PATH.resolve())
-
     return connection
+
 
 def init_db() -> None:
 
@@ -37,13 +31,15 @@ def init_db() -> None:
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         amount REAL NOT NULL,
         category_id INTEGER NOT NULL,
+        note TEXT,
+        date TEXT,
         FOREIGN KEY (category_id)
             REFERENCES categories(id)
             ON DELETE RESTRICT
     );
     """)
     connection.commit()
-    connection.close
+    connection.close()
 
 
    

@@ -1,34 +1,32 @@
-
----
-
-## 🚫 `.gitignore`
-
-```gitignore
-# Python cache
+# -----------------------------
+# Python
+# -----------------------------
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
+# -----------------------------
 # Virtual environment
+# -----------------------------
 venv/
-env/
-.venv/
+.env/
 
-# Environment variables
-.env
+# -----------------------------
+# SQLite database
+# -----------------------------
+data/*.db
+*.db
 
-# OS files
+# -----------------------------
+# Editor / OS files
+# -----------------------------
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 
-# Editor settings
-.vscode/
-.idea/
-
-# Data files (optional: keep if you want)
-data/*.csv
-data/*.json
-
-# Logs
+# -----------------------------
+# Logs (if any)
+# -----------------------------
 *.log
