@@ -63,6 +63,8 @@ Category         Total       Count
 ----------------------------------------
 Food             1250.00     6
 Transport        0.00        0
+Rent             500.00      1
+Shopping         300         2 
 ----------------------------------------
 
 ### Date Range Summary
